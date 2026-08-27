@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pick a movie everyone wants to watch." />
+    <title>Movie Picker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand"><span class="brand-mark">▶</span> Movie Picker</header>
+
+      <section id="loading-view" class="panel centered">
+        <div class="spinner"></div><p>Loading…</p>
+      </section>
+
+      <section id="home-view" class="panel centered hidden">
+        <p class="eyebrow">Tonight’s hardest decision, solved</p>
+        <h1>Find the movie<br />everyone wants.</h1>
+        <p class="lede">Start a room, share one link per person, and rate the same movie pool privately.</p>
+        <form id="create-form" class="create-form">
+          <label for="people-count">How many people?</label>
+          <div class="form-row">
+            <input id="people-count" type="number" min="2" max="20" value="3" required />
+            <button type="submit">Create room</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="host-view" class="panel hidden">
+        <p class="eyebrow">Room ready</p>
+        <h1>Invite your group</h1>
+        <p class="lede">Send each person a different link. Keep this organizer page open to see the result.</p>
+        <div id="invite-links" class="invite-list"></div>
+        <button id="copy-all" class="secondary">Copy all links</button>
+        <div id="host-status" class="status-card"></div>
+        <div id="host-result"></div>
+      </section>
+
+      <section id="vote-view" class="panel hidden">
+        <div class="progress-line"><span id="voter-label"></span><span id="progress-label"></span></div>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <article id="movie-card" class="movie-card"></article>
+        <div id="vote-options" class="vote-grid"></div>
+      </section>
+
+      <section id="done-view" class="panel centered hidden">
+        <p class="eyebrow">All rated</p><h1>Your part is done.</h1>
+        <p class="lede">You can close this page. The organizer will see the group’s pick when everyone finishes.</p>
+      </section>
+
+      <section id="error-view" class="panel centered hidden">
+        <p class="eyebrow">Something went wrong</p><h1 id="error-title">Unable to continue</h1>
+        <p id="error-message" class="lede"></p>
+        <button onclick="location.reload()">Try again</button>
+      </section>
+    </main>
+    <div id="toast" role="status"></div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
